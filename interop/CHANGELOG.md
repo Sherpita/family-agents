@@ -1,4 +1,28 @@
 # CHANGELOG del kit interop (canon)
+## canon-v0.20.0 — 2026-12-24 (cont. 40) — kit additivo: vigilancia upstream (CONTRACT sin bump)
+- Sistema de vigilancia upstream generalizado (pedido usuario: google/mantis +
+  cloudflare/security-audit-skill como fuentes de security-audit): registro
+  `interop/upstream_sources.json` (schema.upstream-sources.v1, draft-07) +
+  chequeador `interop/check_upstream.py` + protocolo `interop/UPSTREAM.md`.
+  Feeds: releases (atom, pin=versión) / commits (compare API, pin=SHA) con
+  filtro de superficie `watch_paths` (conocimiento vs ruido de harness).
+  rc 0 ALINEADO · 1 DRIFT · 2 NO DETERMINABLE. Solo metadata (DATA_RULE: nunca
+  ejecutar/inyectar contenido upstream; absorción gated — triage + gates +
+  CHANGELOG + tag; nunca auto-merge; texto upstream = dato no confiable).
+- Fuentes registradas (3): ui-ux-pro-max (verbatim, releases, v2.15.0),
+  cloudflare/security-audit-skill (distilled, commits, ff8913ca9000, superficie
+  metodológica en 11 ficheros) y google/mantis (distilled, commits,
+  3ee6f0812e9c, superficie skills/+README.md).
+- Triage cont. 40 verificado en vivo: cloudflare 0 commits desde el baseline
+  2026-12-18; mantis 27 commits pero 0 tocan la superficie vigilada (ruido de
+  harness: config/tools/sandbox/calibrator + docs/models) → sin conocimiento
+  absorbible en ninguna fuente. Prueba negativa con pin pre-baseline
+  2834a5f5a578 → "SIN DRIFT (ruido)" (filtra los 27 commits).
+- Tests `tests/test_upstream_registry.py` (×13 offline: schema, consumidores
+  existen, pin==NOTICE de ui-ux, clasificación drift/ruido, helpers atom/versiones).
+- Sin cambios en CONTRACT.md: evitar el ritual sync-sha ×5 skills por una
+  herramienta; integración como §24 registrada en el próximo bump de contrato.
+
 ## interop v2.11.0 — 2026-12-24 (entrada backfilled en cont. 39)
 - §23.2.7: orquestador `interop/publish.py` — publicación en verde en un solo
   comando, idempotente, con corte automático ante gate rojo (rc 2, no publica):

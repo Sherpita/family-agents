@@ -1,0 +1,60 @@
+{
+  "schema": "upstream-sources.v1",
+  "updated": "2026-12-24",
+  "sources": [
+    {
+      "id": "ui-ux-pro-max",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "consumer": "skills/ui-ux-pro-max",
+      "mode": "verbatim",
+      "license": "MIT",
+      "feed": "releases",
+      "pin": "v2.15.0",
+      "absorbed_at": "2026-12-23",
+      "notes": "Ingesta verbatim 0.2.0/0.3.0 (cont. 20/23) + vigilancia skill-local cont. 39. Refresh del catalogo = receta de skills/ui-ux-pro-max/NOTICE.md (paso 0: check-upstream). Pin == version de la linea **Origen:** de NOTICE.md (test de consistencia en tests/test_upstream_registry.py). Triage cont. 40: ALINEADO v2.15.0 (sin releases nuevas desde 2026-08-13)."
+    },
+    {
+      "id": "cloudflare-security-audit-skill",
+      "repo": "cloudflare/security-audit-skill",
+      "consumer": "skills/security-audit",
+      "mode": "distilled",
+      "license": "MIT",
+      "feed": "commits",
+      "pin": "ff8913ca9000",
+      "pinned_at": "2026-12-24",
+      "absorbed_at": "2026-12-18",
+      "branch": "main",
+      "watch_paths": [
+        "skills/security-audit/SKILL.md",
+        "skills/security-audit/DIFF-REVIEW.md",
+        "skills/security-audit/UNIT-REVIEW.md",
+        "skills/security-audit/ATTACK-CLASSES.md",
+        "skills/security-audit/HUNTING.md",
+        "skills/security-audit/RECONNAISSANCE.md",
+        "skills/security-audit/VALIDATION-AND-REPORTING.md",
+        "skills/security-audit/THREAT-MODEL.md",
+        "skills/security-audit/prompt-parts.md",
+        "skills/security-audit/report-schema.json",
+        "README.md"
+      ],
+      "notes": "Fuente de la metodologia destilada de security-audit 0.4.x (lectura directa 2026-12-18). Sin releases: pin = SHA de HEAD verificado en cont. 40 (ff8913ca9000, 2026-12-17). Triage cont. 40: 0 commits desde el baseline -> sin conocimiento absorbible. Los companions por-dominio (AI-AND-LLM, CLIENT-SIDE, CLOUD-AND-DEPLOYMENT, DELEGATION, FRAMEWORK-DEFAULTS, ...) y el toolset .cjs existen upstream y son detalle de referencia; el canon destilo la metodologia (compresion deliberada documentada en SKILL.md). Re-destilacion profunda solo a peticion explicita del usuario (idea registrada)."
+    },
+    {
+      "id": "google-mantis",
+      "repo": "google/mantis",
+      "consumer": "skills/security-audit",
+      "mode": "distilled",
+      "license": "Apache-2.0",
+      "feed": "commits",
+      "pin": "3ee6f0812e9c",
+      "pinned_at": "2026-12-24",
+      "absorbed_at": "2026-12-18",
+      "branch": "main",
+      "watch_paths": [
+        "skills/",
+        "README.md"
+      ],
+      "notes": "Fuente del mapa de 19 skills + avisos del README absorvidos por security-audit 0.4.x (harness ADK: Linux/WSL2/macOS, Windows nativo no soportado). Sin releases: pin = SHA de HEAD verificado en cont. 40 (3ee6f0812e9c, 2026-12-24). Triage cont. 40: 27 commits desde el baseline pero 0 tocan skills/ ni README.md (ruido de harness: config/tools/sandbox/calibrator/gate + docs/models) -> superficie metodologica intacta, nada que absorber. docs/ queda fuera de watch_paths por decision de triaje: las notas de serving son especificas de modelo y el canon es agnostico del modelo. Apache-2.0: si alguna vez se copian ficheros (modo verbatim), preservar LICENSE/NOTICE de origen."
+    }
+  ]
+}
