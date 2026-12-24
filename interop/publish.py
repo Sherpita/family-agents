@@ -44,8 +44,12 @@ def _run(cmd, cwd=None):
 
 
 def _hash_file(p):
+    # Normaliza CRLF->LF antes de hashear: core.autocrlf=true (Windows) convierte
+    # los checks out a CRLF y contaminaria la medicion de desfase; git ya normaliza
+    # el texto a LF al commitear, asi que CRLF y LF son el MISMO contenido publicado.
     with open(p, "rb") as fh:
-        return hashlib.sha256(fh.read()).hexdigest()
+        data = fh.read()
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 
 def _tree_files(root):
