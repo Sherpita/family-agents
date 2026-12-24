@@ -1,4 +1,22 @@
 # CHANGELOG del kit interop (canon)
+## interop v2.11.0 — 2026-12-24 (entrada backfilled en cont. 39)
+- §23.2.7: orquestador `interop/publish.py` — publicación en verde en un solo
+  comando, idempotente, con corte automático ante gate rojo (rc 2, no publica):
+  `publish` (gates tree-clean/pytest/skill_audit/hygiene → export → audit 0E →
+  clona remoto + espejo de ficheros → commit snapshot noreply → tag → push →
+  verificación ls-remote main y tag == HEAD) · `status` (desfase fichero a fichero
+  export local vs punta remota) · `restore` (DR: clona → audit 0E duro → despliega
+  snapshot saneado; --apply solo P3). Invariantes intactos B5/B6/B7: nunca historial
+  local, nunca árbol en bruto, sin force-push.
+- §23.2.4 corregido: `BINARY_ALLOW` (publish_audit) — lista blanca explícita de
+  binarios publicables; cada entrada exige registro en CHANGELOG (habilitación NO
+  silenciosa, con revisión del usuario como origen); el audit respeta la whitelist
+  en las reglas media/binary.
+- Tests `tests/test_publish_orchestrator.py` (×4; suite 86 passed en el commit).
+- Ritual §18: 5 pins sync-sha (v2.11.0 + SHA256 nuevo) en las skills.
+- Gap cerrado en cont. 39: el tag canon-v0.18.0 (63d793c) se selló sin su entrada;
+  backfill fiel al diff de CONTRACT.md y al commit.
+
 ## interop v2.10.0 — 2026-12-24
 - S23.2 publicacion en verde = DEFAULT para todos los proyectos (standing approval usuario
   2026-12-24): ciclo cerrado -> gates verdes -> export saneado -> audit 0E -> push automatico
@@ -20,6 +38,36 @@
 
 Formato: semver. Entrada más nueva arriba. Los releases se etiquetan en git como `canon-vX.Y.Z`.
 Reglas de bump: CONTRACT §18 (Versionado de skills).
+
+## canon-v0.19.0 (2026-12-24) — ui-ux-pro-max 0.4.0: vigilancia upstream + references ES (continuación 39)
+
+- **Vigilancia upstream v2.16+** (cierra la idea diferida cont. 20/23):
+  `scripts/check-upstream.py` (nuevo, solo stdlib) — lee el feed releases.atom de
+  GitHub, elige la entrada con <updated> más reciente (no asume orden) y la compara
+  contra la versión ingerida leída de la línea **Origen:** de NOTICE.md (fuente única,
+  sin estado extra). rc 0 = ALINEADO · 1 = NUEVA RELEASE (refresh candidato) o
+  ANOMALÍA · 2 = NO DETERMINABLE (sin red / NOTICE ilegible). Flags: --expect, --feed
+  (tests offline), --notice. Test offline `tests/test_check_upstream.py` (8 casos,
+  fixture atom vía file://). Run en vivo 2026-12-24: ALINEADO v2.15.0 (rc=0).
+  Receta de refresh: el paso 0 ahora es check-upstream.py (NOTICE.md).
+- **Traducción ES de references/** (decisión D1 diferida desde cont. 20, cerrada):
+  `references/quick-reference.es.md` + `references/pro-rules.es.md` — paridad de los
+  240 rule-ids (verificada por test), mismas 10 categorías, checklist canónico
+  completo. La EN sigue siendo la fuente canónica verbatim (D3 intacta: traducción =
+  capa adicional, no reemplazo). Cada `.es.md` sella en cabecera el sha256 LF de su
+  fuente EN + fecha + «ante divergencia, manda la versión EN». Gate anti-drift
+  `tests/test_references_es_sync.py`: hash sellado vs EN, markers de procedencia,
+  paridad EN/ES de rule-ids y encabezados, anclas internas resueltas.
+- **No traducido**: `data/` (datos del motor, no prosa), design-tokens-starter.json,
+  rule-ids, nombres de tokens/APIs/comandos y estándares (WCAG/HIG/MD). SKILL.md
+  sigue cableando las rutas EN canónicas (M-UI7 → pro-rules.md); para output
+  ES-nativo se carga el `.es.md` equivalente (nota §1 + §16.4/§16.5).
+- **Cableado**: SKILL.md 0.3.2 → 0.4.0 (MINOR) · NOTICE.md sección 0.4.0 con hashes
+  sellados y receta de regeneración ES · backfill de la entrada interop v2.11.0 que
+  el commit 63d793c no añadió (arriba).
+- Gates re-verificados por ejecución (cont. 39): pytest bare canon + suite
+  ui-ux-pro-max (scripts/tests 24 ficheros + tests/ 3 ficheros) + skill_audit ×5 +
+  validate_data.py rc=0 + check-upstream.py en vivo.
 
 ## canon-v0.15.0 (2026-12-24) — Puerta de publicación segura (CONTRACT §22) + snapshot público agents-skill-canon
 

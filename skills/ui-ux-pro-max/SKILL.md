@@ -1,6 +1,6 @@
 ---
 name: ui-ux-pro-max
-version: 0.3.2
+version: 0.4.0
 description: '> Diseño UI/UX profesional para proyectos de software — Design System
   Engine, Component Architecture, Theming/i18n, Accesibilidad, Motion Design, y UI
   Validation. Completamente interoperable con mipa y software-qa-guard via skill_state/interop_state.json (CONTRACT v2.11.0).
@@ -248,6 +248,7 @@ Evaluación de 6 dimensiones con matriz de 12 señales:
 12. Duplicación de patrones de UI
 
 > **Reglas operativas completas (v0.2.0):** el catálogo incluye 141 UX guidelines priorizadas (10 categorías) y el checklist pre-entrega canónico en `references/quick-reference.md` y `references/pro-rules.md` — consultarlos en la Fase 1 (auditoría) y como gate final de M-UI7. Contrato de consulta y ejemplos: §16.
+> **Español (cont. 39):** las dos guías tienen equivalentes ES — `references/quick-reference.es.md` y `references/pro-rules.es.md` (misma estructura, sello sha256 de la fuente EN). Para output ES-nativo carga el equivalente en español (mismo directorio `references/`); ante divergencia, manda la versión EN.
 
 ---
 
@@ -772,6 +773,8 @@ Catálogo ingestado del proyecto upstream **nextlevelbuilder/ui-ux-pro-max-skill
 | data/stacks/ | **23 stacks, 1346 guidelines**: react, nextjs, vue, svelte, astro, nuxtjs, nuxt-ui, angular, laravel, swiftui, react-native, flutter, jetpack-compose, html-tailwind, shadcn, threejs, javafx, wpf, winui, avalonia, uno, uwp y **pyside6-qss** (desktop Qt — aplicable a Muxeator y apps PySide6/PyQt6) |
 | references/design-tokens-starter.json | Template de tokens 3-capas (primitive→semantic→component, schema design-tokens.org) — de la skill hermana design-system (claudekit; LICENSE MIT del repo root upstream). Complementa M-UI1 / --design-system |
 | scripts/refresh-google-fonts.py · refresh-icon-catalog.py · generate-catalog-summary.py · validate-csv.py · evaluate-relevance.py · relevance_metrics.py | Pipeline de refresh del catálogo — in-canon desde 0.3.0 (refresh requiere red; receta y verificación en NOTICE.md) |
+| references/quick-reference.es.md · references/pro-rules.es.md | Traducciones ES de las 2 guías (cont. 39, cierra D1): paridad de rule-ids/encabezados; sello sha256 de la fuente EN; gate anti-drift tests/test_references_es_sync.py. La EN sigue canónica |
+| scripts/check-upstream.py | Vigilancia upstream (cont. 39): compara la última release (releases.atom) contra la versión ingerida leída de NOTICE.md — rc 0 alineado / 1 divergencia / 2 no determinable. Test offline tests/test_check_upstream.py |
 
 ### 16.2 Query Contract (contrato de consulta)
 
@@ -806,13 +809,16 @@ python scripts/validate_data.py
 ### 16.4 Prioridades de reglas (1→10; detalle en references/quick-reference.md)
 
 1. Accesibilidad (CRITICAL) · 2. Touch & Interaction (CRITICAL) · 3. Performance (HIGH) · 4. Style Selection (HIGH) · 5. Layout & Responsive (HIGH) · 6. Typography & Color (MEDIUM) · 7. Animation (MEDIUM) · 8. Forms & Feedback (MEDIUM) · 9. Navigation Patterns (HIGH) · 10. Charts & Data (LOW). **Checklist pre-entrega canónico**: references/pro-rules.md (gate final de M-UI7).
+**Referencia ES:** `references/quick-reference.es.md` — mismas 10 categorías y rule-ids (verificación por test), sello sha256 de la fuente EN, gate `tests/test_references_es_sync.py`.
 
 ### 16.5 Mantenimiento e integración
 
 - **Integridad**: python scripts/validate_data.py (rc=0 obligatorio; lo corre el gate de verificación del canon y tests/test_engine_integration.py).
 - **Tests**: suite en scripts/tests (24 archivos; corre con pytest desde el directorio del skill) + smoke de integración en tests/. Exclusiones y motivos: NOTICE.md.
 - **Nunca editar data/ a mano**: regenerar vía pipeline in-canon (scripts/refresh-google-fonts.py, scripts/refresh-icon-catalog.py, scripts/generate-catalog-summary.py — requieren red; receta y verificación en NOTICE.md) o re-ingesta versionada.
-- **Cableado de módulos (§8)**: M-UI1 → --design-system + --tokens; M-UI2 → --domain + --stack; M-UI5 → outcome-first; M-UI6 → --domain gsap + dial --motion; M-UI7 → references/pro-rules.md.
+- **Cableado de módulos (§8)**: M-UI1 → --design-system + --tokens; M-UI2 → --domain + --stack; M-UI5 → outcome-first; M-UI6 → --domain gsap + dial --motion; M-UI7 → references/pro-rules.md (o su equivalente ES references/pro-rules.es.md para output ES-nativo, cont. 39).
+- **Referencias ES (cont. 39, cierra D1)**: `references/quick-reference.es.md` + `references/pro-rules.es.md` para output ES-nativo. La EN sigue canónica verbatim; cada ES sella el sha256 LF de su fuente; si la EN cambia sin re-traducción, el gate `tests/test_references_es_sync.py` falla y obliga a regenerar (receta en NOTICE.md).
+- **Vigilancia upstream (cont. 39)**: `python scripts/check-upstream.py` — rc 0 = ALINEADO (nada que hacer) · rc 1 = release nueva o ANOMALÍA (refresh candidato; receta en NOTICE.md) · rc 2 = sin red / NOTICE ilegible. La versión esperada se lee de NOTICE.md (fuente única, sin estado extra).
 
 ---
 
