@@ -299,6 +299,23 @@ def _sanitize(text: str, stats: dict) -> str:
     return text
 
 
+BINARY_EXTS = {
+    "png", "jpg", "jpeg", "gif", "bmp", "webp", "ico", "tiff", "svg",
+    "zip", "gz", "bz2", "xz", "7z", "rar", "tar",
+    "exe", "dll", "so", "dylib", "bin", "dat", "pdf", "mp3", "mp4",
+    "wav", "ogg", "woff", "woff2", "ttf", "otf", "eot", "pyc", "pyd",
+    "sqlite", "db", "mdb", "parquet", "pickle", "pkl", "npy", "npz",
+}
+
+
+def _is_binary(rel_path: str) -> bool:
+    """True si el fichero es binario por extension (hardening S23.1:
+    ningun binario pasa al snapshot publico sin lista blanca explicita)."""
+    base = rel_path.lower().rsplit("/", 1)[-1]
+    ext = base.rsplit(".", 1)[-1] if "." in base else ""
+    return ext in BINARY_EXTS
+
+
 def export(canon: str, dest: str, force: bool = False) -> int:
     canon, dest = os.path.abspath(canon), os.path.abspath(dest)
     if not os.path.isdir(canon):
@@ -322,6 +339,9 @@ def export(canon: str, dest: str, force: bool = False) -> int:
         if any(p in EXCLUDE_DIRS or p.startswith(FORBIDDEN_DIR_PREFIX)
                or (p.startswith(".") and p not in HIDDEN_DIR_OK) for p in parts):
             skipped += 1
+            continue
+        if _is_binary(rel):
+            skipped += 1  # hardening S23.1: binarios fuera del snapshot publico
             continue
         if ((base == "hygiene.json" and top)
                 or any(fnmatch.fnmatch(base, pat.lower()) for pat in EXCLUDE_FILE_BASE)

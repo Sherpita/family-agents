@@ -112,3 +112,20 @@ if __name__ == "__main__":
                 print(f"  FAIL {name}: {e}")
     print(f"== {fails} fallos ==")
     raise SystemExit(1 if fails else 0)
+
+def test_binary_export_blocked():
+    """Hardening S23.1: el export no copia binarios/imagenes al snapshot."""
+    import tempfile, sys
+    canon = tempfile.mkdtemp()
+    dest = tempfile.mkdtemp()
+    os.makedirs(os.path.join(canon, "sub"))
+    with open(os.path.join(canon, "OK.md"), "w", encoding="utf-8") as fh:
+        fh.write("# ok\n")
+    with open(os.path.join(canon, "sub", "shot.png"), "wb") as fh:
+        fh.write(b"\x89PNG fake")
+    rc = pa.export(canon, dest, force=True)
+    assert rc == 0, "export debia pasar (audit limpio)"
+    assert os.path.isfile(os.path.join(dest, "OK.md"))
+    assert not os.path.exists(os.path.join(dest, "sub", "shot.png")), \
+        "binario NO debe publicarse (hardening S23.1)"
+

@@ -77,7 +77,8 @@ def test_contract_family_section_live():
     with open(os.path.join(ROOT, "interop", "CONTRACT.md"), encoding="utf-8") as f:
         c = f.read()
     assert "## 23. FAMILY" in c, "CONTRACT sin seccion FAMILY (S23)"
-    assert "v2.9." in c.splitlines()[0], "CONTRACT sin bump v2.9.x"
+    assert re.search(r"v2\.\d+\.\d+", c.splitlines()[0]), "CONTRACT header sin version v2.x.y"
+    assert "### 23.2" in c, "CONTRACT sin S23.2 publicacion en verde"
     assert "family-agents" in c and "B1" in c and "B7" in c
 
 
@@ -87,7 +88,7 @@ def test_repo_workflow_section_live():
     assert "### 23.1" in c, "CONTRACT sin sistema canonico de repos (S23.1)"
     for token in ("export", "0 ERRORs", "NUNCA se pushea", "aprobación explícita", "GCM", "B1-B7"):
         assert token in c.split("### 23.1")[1].split("## 24.")[0], f"S23.1 sin '{token}'"
-    assert "v2.9.1" in c.splitlines()[0], "CONTRACT sin bump v2.9.1"
+    assert re.search(r"v2\.\d+\.\d+", c.splitlines()[0]), "CONTRACT header sin version v2.x.y"
 
 
 if __name__ == "__main__":

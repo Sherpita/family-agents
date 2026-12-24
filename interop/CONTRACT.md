@@ -1,4 +1,4 @@
-# Shared Interop Contract (CANONICAL) — v2.9.1
+# Shared Interop Contract (CANONICAL) — v2.10.0
 
 Canonical: `~/.agents/interop\CONTRACT.md`
 This file is the ONLY source of truth for agent-skill interoperability across all projects.
@@ -388,7 +388,31 @@ FAMILY es la plantilla.
 Adaptabilidad: los consumidores sustituyen `<dir>` por su raíz, sus gates propios por los
 del paso 2 y sus tags por `proj-vX.Y.Z`; las reglas 3-6 y B1-B7 no se relajan.
 
+### 23.2 Publicación en verde (default vigente desde 2026-12-24, aprobación del usuario)
+
+Decisión del usuario (2026-12-24): **default para TODOS los proyectos** (FAMILY y
+consumidores, presentes y futuros). Flujo automático al cerrar un ciclo de implementación:
+
+1. Gates completos verdes: pytest + skill_audit 0 hallazgos + hygiene limpio.
+2. Export saneado (`publish_audit.py export`) + `audit` **0 ERRORs obligatorio**.
+3. Si 1-2 son verdes: push automático del snapshot al remote del proyecto (GitHub
+   actúa como copia de seguridad PÚBLICA del estado local; sin historial, noreply,
+   snapshot commit único). El usuario NO necesita dar GO por publicación: la
+   aprobación es standing y revocable con un mensaje.
+4. **Hardening binarios (v2.10.0)**: `export` descarta ficheros binarios por
+   extensión (`BINARY_EXTS`: imágenes, audio/vídeo, fuentes, empaquetados,
+   binarios, pickles…) sin lista blanca — un binario novel no publicado requiere
+   revisión explícita del usuario antes de habilitarlo.
+5. B7 sigue activo: toda decisión que entre en conflicto con B2/B6 o la regla
+   INVIOLABLE (cero filtración de datos personales) se advierte ANTES de ejecutarse.
+6. Edición online no existe: el remote es espejo publicado del canon local, nunca
+   la fuente de edición; retirar contenido del remote exige decisión explícita.
+
 ## 24. Changelog
+
+- **v2.10.0 (2026-12-24)**: §23.2 publicación en verde = default para todos los
+  proyectos (standing approval del usuario) + hardening binarios en `export`
+  (`BINARY_EXTS`, test `test_binary_export_blocked`).
 
 - **v2.9.1 (2026-12-24)**: §23.1 sistema canónico de repos/versionado (workflow diario
   publicable-auditable, adoptable por consumidores).

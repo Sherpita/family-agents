@@ -3,7 +3,7 @@ name: ui-ux-pro-max
 version: 0.3.2
 description: '> Diseño UI/UX profesional para proyectos de software — Design System
   Engine, Component Architecture, Theming/i18n, Accesibilidad, Motion Design, y UI
-  Validation. Completamente interoperable con mipa y software-qa-guard via skill_state/interop_state.json (CONTRACT v2.9.1).
+  Validation. Completamente interoperable con mipa y software-qa-guard via skill_state/interop_state.json (CONTRACT v2.10.0).
   Compatible con Unsloth Desktop (text-only workflow). Catálogo local busable con motor Python: 80 estilos, 194 palettes, 74 font pairings, 141 UX guidelines, 25 charts, 20 presets GSAP, 105 iconos, 1934 Google Fonts y 23 stacks (incl. PySide6/QSS); modos --design-system, --tokens, --persist y --preview (ver §16).'
 ---
 <!-- interop-bootstrap v1 -->
@@ -31,7 +31,7 @@ El canónico es `CONTRACT.md` (CONTRACT §0: única fuente de verdad de la inter
 
 Se usa la misma estructura que mipa (§M22) y QA-Guard (§RSC24). UI/UX Pro Max lee/escribe la zona:
 
-> **Nota CONTRACT v2.9.1**: el schema canónico define las zonas `core`, `mipa`, `qa`, `buscatron`, `skills`, `project`, `project_profiles` e `interop` (CONTRACT §2). La zona `ui.*` de esta tabla **ya está incluida en el canónico** desde universal-state/2.2 (CONTRACT §2, formalizada por U1 en Sprint 4). Sus puentes (locks en `core.active_locks`, findings UI en `qa.open_findings_ui`) ya viven en zonas canónicas.
+> **Nota CONTRACT v2.10.0**: el schema canónico define las zonas `core`, `mipa`, `qa`, `buscatron`, `skills`, `project`, `project_profiles` e `interop` (CONTRACT §2). La zona `ui.*` de esta tabla **ya está incluida en el canónico** desde universal-state/2.2 (CONTRACT §2, formalizada por U1 en Sprint 4). Sus puentes (locks en `core.active_locks`, findings UI en `qa.open_findings_ui`) ya viven en zonas canónicas.
 
 | Zona | Propietario | Qué escribe UI/UX |
 |------|-------------|--------------------|
@@ -817,11 +817,11 @@ python scripts/validate_data.py
 ---
 
 ## Interoperabilidad (canónico)
-- Contrato canónico: `~/.agents/interop\CONTRACT.md` (v2.9.1)
+- Contrato canónico: `~/.agents/interop\CONTRACT.md` (v2.10.0)
 - Punto único de entrada (§12.1): `python ~/.agents/interop\ensure.py <ruta>` (verify → repara → AGENTS → re-verify).
 - Diagnóstico manual (solo troubleshooting): `install.py --project <ruta>` / `verify.py --project <ruta>`.
 - Instalar en cualquier proyecto: `python ~/.agents/interop\install.py --project <ruta>`
 - Verificar: `python ~/.agents/interop\verify.py --project <ruta>`
 - Despliegue automático (recomendado antes de cualquier trabajo de orquestación): `python ~/.agents/interop\ensure.py <ruta>` (CONTRACT v2.4 §12).
-- SHA256 CONTRACT.md: `2cd59cdfee3f1e8471bbe359ba6d5da41deb8e649d4db129dc847840f5a2783d`
+- SHA256 CONTRACT.md: `364c374a93b9def10fa71e6ad721237e0c868fa0a89d38a584cf966c8bdc93ab`
 - Copias locales (`shared_contract.md` v1, docs/interop/) son LEGACY congelado; el canónico manda.

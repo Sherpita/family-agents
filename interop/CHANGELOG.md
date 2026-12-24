@@ -1,4 +1,10 @@
 # CHANGELOG del kit interop (canon)
+## interop v2.10.0 — 2026-12-24
+- S23.2 publicacion en verde = DEFAULT para todos los proyectos (standing approval usuario
+  2026-12-24): ciclo cerrado -> gates verdes -> export saneado -> audit 0E -> push automatico
+  del snapshot; remote = copia de seguridad publica del canon; sin historial; B7 sigue activo.
+- Hardening binarios: export descarta BINARY_EXTS (imagenes/audio/fuentes/empaquetados/binarios/
+  pickles) sin lista blanca; regression test_binary_export_blocked (tests/test_publish_audit.py).
 ## interop v2.9.1 — 2026-12-24
 - §23.1 sistema canonico de repos/versionado: workflow diario publicable-auditable
   (export -> audit 0E -> snapshot commit unico -> push solo con aprobacion; re-audit por push;
