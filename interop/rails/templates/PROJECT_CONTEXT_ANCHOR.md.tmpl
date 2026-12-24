@@ -1,0 +1,43 @@
+# PROTOCOLO ANTI-CATASTROFE
+# Lectura obligatoria antes de cualquier acción.
+# Este archivo es la fuente de verdad del estado del proyecto.
+# Última actualización: {{FECHA}} (raíles v{{RAILS_VERSION}})
+
+> INSTRUCCIÓN: Lee este archivo primero y sigue el mapa de entrada obligatoria.
+
+## IDENTIDAD DEL PROYECTO
+
+- **Nombre:** {{NOMBRE_PROYECTO}}
+- **Tipo:** Proyecto de software con agentes
+- **Stack:** {{STACK}}
+- **Entry point:** {{ENTRY_POINT}}
+- **Author:** {{AUTOR}}
+- **Licencia:** {{LICENCIA}}
+- **Idiomas de UI:** {{IDIOMAS}}
+- **Directorios raíz:** (describe el layout real aquí)
+
+## MAPA DE ENTRADA OBLIGATORIA
+
+Antes de cualquier acción, lee ESTOS ARCHIVOS en orden:
+
+1. `PROJECT_CONTEXT_ANCHOR.md` — estado actual del proyecto (este archivo)
+2. `CONTEXT_INDEX.md` — índice rápido de archivos
+3. `STATUS_REPORT.md` — estado verificado y comandos de comprobación
+4. `AGENTS.md` — reglas del proyecto
+5. `CONTRIBUTING.md` — entorno, puertas y convenciones
+6. `DEPENDENCIES.md` — mapa de importaciones y regla de capas
+7. `ARCHITECTURE.md` — estructura y flujo de datos
+8. `PROJECT_MAP.json` / `PROJECT_MAP.md` — mapa de archivos (generado)
+9. `ATTRIBUTION.md` — assets y licencias
+
+## CONTADORES DE ARCHIVOS
+
+<!-- Generados automáticamente; no editar a mano. -->
+- Código fuente: N/A (ejecuta el generador de mapa del proyecto)
+
+## CHEAT SHEET
+
+- Verificar sistema de raíles → `python ~/.agents/interop\rails\rails.py verify --project <ruta>`
+- Regenerar mapa legible → `python ~/.agents/interop\rails\rails.py map --project <ruta>`
+- **SIEMPRE** leer PROJECT_CONTEXT_ANCHOR.md antes de trabajar
+- **NUNCA** editar a mano ficheros marcados como auto-generados

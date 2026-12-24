@@ -1,0 +1,64 @@
+{
+  "schema": "family.v1",
+  "name": "FAMILY",
+  "domain": "family-agents",
+  "canon": ".agents (kit interop + skills)",
+  "description": "Roster canonico del dominio FAMILY: las skills del harness como una familia con areas de competencia. Fuente unica de verdad del roster; auditado por tests/test_family_contract.py (CONTRACT v2.9.0 S23).",
+  "inviolable": "Ningun contenido publicable de FAMILY puede contener datos sensibles del usuario (CONTRACT S22/S23). Publicacion solo via publish_audit export saneado.",
+  "skills": [
+    {
+      "name": "buscatron-research",
+      "version": "0.2.10",
+      "status": "active",
+      "competencies": [
+        "deep research multi-fuente",
+        "sintesis citable",
+        "exportacion a proyectos",
+        "servidor MCP (FastMCP stdio/HTTP)"
+      ]
+    },
+    {
+      "name": "mipa",
+      "version": "0.2.5",
+      "status": "active",
+      "competencies": [
+        "orquestracion cognitiva (architect)",
+        "refinamiento de prompts",
+        "auditoria y gobernanza de diseno",
+        "Health Gateway"
+      ]
+    },
+    {
+      "name": "security-audit",
+      "version": "0.4.3",
+      "status": "active",
+      "competencies": [
+        "auditoria de seguridad de software",
+        "analisis de vulnerabilidades",
+        "endurecimiento de codigo"
+      ]
+    },
+    {
+      "name": "software-qa-guard",
+      "version": "0.2.3",
+      "status": "active",
+      "competencies": [
+        "validacion QA transversal",
+        "estandarizacion de estructura",
+        "procesamiento por lotes (DOC-BATCH)",
+        "auditoria UI/UX (QA-VISUAL)"
+      ]
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "version": "0.3.2",
+      "status": "active",
+      "competencies": [
+        "design intelligence UI/UX",
+        "sistemas de diseno",
+        "stack web y PySide6-QSS",
+        "catalogo/GOO y pipeline de prompts"
+      ]
+    }
+  ]
+}

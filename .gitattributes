@@ -1,0 +1,4 @@
+# canon: los .md versionados viven en LF tanto en blob como en disco.
+# Motivo: canon de hashing cont. 25 (sha256(disco) != blob por core.autocrlf=true).
+# Alcance estrecho a proposito: expansion a otras extensiones solo con evidencia.
+*.md text eol=lf

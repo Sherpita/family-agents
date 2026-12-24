@@ -1,0 +1,25 @@
+# Guía de contribución — {{NOMBRE_PROYECTO}}
+
+(Plantilla raíles v{{RAILS_VERSION}})
+
+## Entorno
+
+- Requiere: Python {{STACK}} (ajustar), dependencias de `requirements.txt`.
+- Setup: `pip install -r requirements.txt -r requirements-dev.txt`
+
+## Puertas de calidad antes de cada commit
+
+1. Tests: `python -m pytest tests -q`
+2. Lint/formateador: (comando del proyecto)
+3. Verificación de raíles: `python ~/.agents/interop\rails\rails.py verify --project <ruta>`
+
+## Convenciones de código
+
+- Nombres accesibles y consistentes en todo el subárbol.
+- Mensajes de error codificados (nunca texto suelto).
+- i18n: ningún literal de UI; usar la capa de traducciones.
+
+## Flujo de trabajo
+
+- Cada cambio va en su commit con prefijo de tipo (feature/fix/chore/docs).
+- Documentar decisiones fuera de alcance en AGENTS.md §10.

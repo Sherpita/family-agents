@@ -1,0 +1,35 @@
+# Canon interop bajo git local (decisión usuario 2026-12-10, sin remote).
+# Se versiona: tools del kit, CONTRACT/PLAN, schemas y skills canónicas.
+# Se EXCLUYEN (historia/basura, no canon):
+__pycache__/
+*.pyc
+*.tmp
+*.bak
+*.orig
+*.rej
+*.swp
+*~
+archive/
+quarantine/
+_legacy*/
+.unsloth_sandbox_remap.json
+.DS_Store
+# scratch por defecto (coherentes con hygiene.py DEFAULTS):
+_*.txt
+_*.log
+_*.html
+tmp_*
+scratch_*
+# dumps de desarrollo de skills (m2*, qa_*, rsc*, test_kb*)
+m2*_full.txt
+m2*_section.txt
+qa_*.txt
+rsc*_*
+test_kb_*.txt
+# runtime/test artefacts recurrentes (harness Unsloth + pytest), no canon:
+.unsloth-packages/
+studio_exec_*
+.tmp_tests/
+audits/
+audit*.json
+.muxeator/

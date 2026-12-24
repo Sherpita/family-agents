@@ -1,0 +1,83 @@
+{
+  "schema": "universal-state/2.2",
+  "descendant_of": "universal-state/2.1",
+  "zones": {
+    "core": {
+      "owner": "coordinator",
+      "keys": [
+        "active_locks",
+        "last_ui_sync",
+        "skill_versions"
+      ]
+    },
+    "mipa": {
+      "owner": "mipa",
+      "keys": [
+        "design_intent",
+        "prompt_style",
+        "phase"
+      ]
+    },
+    "qa": {
+      "owner": "software-qa-guard",
+      "keys": [
+        "open_findings_ui",
+        "visual_severity",
+        "run_id"
+      ]
+    },
+    "buscatron": {
+      "owner": "buscatron-research",
+      "keys": [
+        "sources",
+        "citations"
+      ]
+    },
+    "skills": {
+      "owner": "skill-creator",
+      "keys": [
+        "registered"
+      ]
+    },
+    "project": {
+      "owner": "shared-first-write",
+      "keys": [
+        "phase",
+        "project_profiles"
+      ]
+    },
+    "ui": {
+      "owner": "ui-ux-pro-max",
+      "keys": [
+        "design_system",
+        "active_artifact",
+        "last_visual_check"
+      ]
+    }
+  },
+  "project_profiles": {
+    "desc": "Per-project optional addenda registered under project.project_profiles (first-write wins). The canonical contract is project-independent; projects MAY carry a profile file at skill_state/profiles/<name>.md.",
+    "known_profiles": {
+      "muxeator": "frozen v1 Muxeator profile lives in the legacy docs; profile is referenced, not embedded in the contract"
+    }
+  },
+  "events": {
+    "log": "skill_state/events/*.jsonl",
+    "required": [
+      "id",
+      "ts",
+      "from",
+      "intent",
+      "artifact_ref"
+    ]
+  },
+  "hash_memory": {
+    "desc": "Re-iteration is skipped when artifact content hash is unchanged; artifact_ref resolves to skill_state/artifacts/<id>@<hash>.",
+    "algorithm": "sha256"
+  },
+  "gates": {
+    "SOC-1": "evidence -> done requires reproducible artifact, executed verification, and closed finding->id entries",
+    "SOC-2": "reproducible artifact for code, hash-verified for UI",
+    "SOC-3": "cache-first lookup before any regeneration"
+  }
+}

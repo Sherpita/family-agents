@@ -1,0 +1,36 @@
+# Índice de Contexto Rápido — {{NOMBRE_PROYECTO}}
+
+Ayuda para IA y desarrolladores: qué leer y dónde está cada cosa sin escanear
+todo el repositorio. (Plantilla raíles v{{RAILS_VERSION}})
+
+## Punto de entrada único
+
+**PRIMERO LEE:** `PROJECT_CONTEXT_ANCHOR.md` — ancla anti-catástrofe con el
+protocolo de recuperación. Si se pierde el contexto, re-engancha en <30 s.
+
+## Lectura obligatoria (orden)
+
+1. `PROJECT_CONTEXT_ANCHOR.md` — estado y protocolo
+2. `STATUS_REPORT.md` — estado verificado y comandos
+3. `AGENTS.md` — reglas del proyecto
+4. `ARCHITECTURE.md` — estructura, flujo de datos
+5. `DEPENDENCIES.md` — mapa de importaciones y regla de capas
+6. `CONTRIBUTING.md` — entorno, puertas, convenciones
+7. `PROJECT_MAP.json` — inventario de archivos (generado)
+8. `ATTRIBUTION.md` — registro de assets y licencias
+
+## Archivos clave por área
+
+### Núcleo (lógica de negocio)
+- (lista aquí los módulos principales)
+
+### Interfaz
+- (lista aquí los paneles, diálogos, i18n)
+
+### Configuración y pruebas
+- (tests, CI, configuración de empaquetado)
+
+## Reglas de actualización
+
+- Cualquier cambio significativo en el layout se refleja aquí y en el ancla.
+- Los listados de área son indicativos; el inventario exacto vive en PROJECT_MAP.json.

@@ -1,0 +1,29 @@
+# Arquitectura — {{NOMBRE_PROYECTO}}
+
+(Plantilla raíles v{{RAILS_VERSION}} · completa este documento al nacer el proyecto)
+
+## Visión en una frase
+
+{{NOMBRE_PROYECTO}} es {{STACK}}.
+
+## Capas (regla de dependencia)
+
+1. `core/` — lógica de negocio, sin dependencias de UI.
+2. `ui/` — interfaz; puede depender de core/, nunca al revés.
+3. `services/` — integraciones externas (procesos, red, ficheros).
+4. `entry point` — orquesta; no contiene lógica propia.
+
+## Flujo de datos principal
+
+```
+entrada -> validación -> lógica -> efecto (fichero/proceso) -> feedback UI
+```
+
+## Decisiones de diseño registradas
+
+- (registrar cada decisión no trivial aquí: qué se eligió y por qué)
+
+## Anti-patrones prohibidos
+
+- Importación circular core <-> ui
+- Lógica de negocio dentro de widgets

@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://agents.local/skill-pointer/v1",
+  "title": "skill-pointer",
+  "description": "Puntero por skill en skill_state/skill_pointers/<skill>.json. Politica canon-gana + flag-de-conflicto (CONTRACT v2.3.0 §15).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill",
+    "canon",
+    "pointed_at",
+    "updated"
+  ],
+  "properties": {
+    "skill": {
+      "type": "string",
+      "minLength": 1,
+      "description": "nombre canonico de la skill (p.ej. mipa, software-qa-guard)"
+    },
+    "canon": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "ruta absoluta a la fuente canonica de la skill"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA256 binaria de la canon"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^v?[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "description": "version semver de la canon"
+        }
+      }
+    },
+    "applied": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "description": "estado local del proyecto respecto a canon; presente solo si se ha aplicado alguna vez"
+    },
+    "status": {
+      "enum": [
+        "synced",
+        "drift",
+        "conflict",
+        "unknown"
+      ],
+      "default": "unknown"
+    },
+    "hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "present": {
+          "type": "boolean",
+          "default": false
+        },
+        "marker": {
+          "const": "interop-bootstrap"
+        },
+        "repaired_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "profile_diff": {
+      "type": "array",
+      "description": "adaptaciones locales del proyecto respecto a la canon (perfiles §4)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "sha256"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "conflictos flag-de-conflicto pendientes de decision humana"
+    },
+    "pointed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

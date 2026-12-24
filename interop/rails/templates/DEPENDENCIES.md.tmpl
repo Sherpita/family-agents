@@ -1,0 +1,24 @@
+# Dependencias — {{NOMBRE_PROYECTO}}
+
+(Plantilla raíles v{{RAILS_VERSION}})
+
+## Dependencias externas
+
+| Dependencia | Uso | Versión mínima | Alternativa libre |
+|---|---|---|---|
+| (ej. PySide6) | UI | — | — |
+
+## Regla de capas
+
+- `core/` solo depende de stdlib + lógica propia.
+- `ui/` depende de core/ y de la librería de UI.
+- Ningún módulo externo debe entrar en core/.
+
+## Herramientas de desarrollo
+
+- pytest (tests), ruff (lint), (otros)
+
+## Generación del diagrama
+
+- Ejecuta el generador de dependencias del proyecto al cerrar una tarea
+  significativa que introduzca o quite dependencias.
