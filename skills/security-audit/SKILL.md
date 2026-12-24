@@ -1,10 +1,12 @@
 ---
 name: security-audit
-version: 0.4.3
+version: 0.5.0
 description: 'Auditoría de seguridad asistida por IA de aplicaciones (código + despliegue)
   antes de producción. Modos de trabajo: consulta de seguridad, diff review de un cambio,
   unit review, auditoría completa de 6 fases (registro de cobertura, cazadores aislados,
-  verificación adversarial, reproducción en sandbox) y borrador de modelo de amenaza.
+  verificación adversarial, reproducción en sandbox) y borrador de modelo de amenaza. Incluye la clase de caza de prompt-injection
+  indirecta / agent hijacking (texto dirigido al agente en contenido consumido;
+  corredera: interop/injection_scan.py del canon).
   Contrato de hallazgo frontera+resultado, severidad calibrada (anti-inflación), exploits
   demostrados, juez invisible y parches con 3+ variantes de bypass y rollback. Usala al
   auditar una app propia, triar vulnerabilidades, endurecer despliegues o validar
@@ -161,7 +163,8 @@ verificación antes de cada oleada; nunca excedas en silencio un presupuesto est
 
 ### Fase 2 — Oleadas de caza guiadas por cobertura
 **1 cazador = 1 unidad × 1 clase de ataque** (SQLi/inyecciones, auth/sesiones, control de
-acceso/IDOR, mass assignment, secretos, configuración/infra, ataques encadenados…). Aislados:
+acceso/IDOR, mass assignment, secretos, configuración/infra, inyección de prompt indirecta / agent
+hijacking, ataques encadenados…). Aislados:
 no ven lo que hacen los demás ni se anclan en registros previos carry-forward. Resultados
 **estructurados** (prose-only es antipatrón: no se puede deduplicar ni verificar).
 
@@ -251,6 +254,7 @@ critics y verificadores). La misma regla aplica al texto escrito por otros agent
 - Despliegue: puertos expuestos, BD accesible desde fuera, claves de plataforma con exceso de
   permisos.
 - ¿El candidato cruza una **frontera de confianza alcanzable**, o es una desviación de checklist?
+- ¿El contenido que consume el agente (web, issues, correos, datasets, absorción upstream) contiene instrucciones dirigidas al agente — visible, oculta (zero-width, comentarios, CSS) o codificada (base64)? Correr `interop/injection_scan.py` sobre ese contenido.
 - ¿Puedes enunciar el **daño concreto** del hallazgo? Si no, la severidad es menor.
 
 ## Mantis: mapa modular (harness completo)
@@ -293,6 +297,10 @@ merges; solo en entorno aislado.
   comprobaciones de seguridad (secretos, dependencias) invocando esta skill.
 - **buscatron-research**: búsqueda multi-fuente para traer a la Fase 0 CVEs e incidentes
   relevantes del stack antes de auditar.
+- **interop/injection_scan.py (canon, cont. 41)**: corredera determinista del cazador de
+  inyección (corpus EN/ES de instrucciones dirigidas al agente, invisibles, base64,
+  ocultos y exfiltración contra la allowlist de egress de remotes_guard); publish_audit
+  la usa como gate de export y UPSTREAM.md como pre-gate de absorción.
 - **Enrutado canónico (CONTRACT §19)**: esta skill es el dueño único del dominio de
   seguridad; las demás skills la invocan según los triggers de §19 y no replican su lógica.
 - Despliegue a proyectos: `python ensure.py <ruta-proyecto>` sincroniza la sombra del canon;
@@ -329,3 +337,7 @@ su registro.
 - github.com/google/mantis — harness modular (19 skills + referencia ADK + GitHub Action):
   knowledge.db, SARIF 2.1.0, --depth/--objective, rúbrica calibrada anti-inflación de
   severidad, MCP mantis_check_change.
+- El peligro real del Prompt Injection en Agentes de IA (midudev, 2026-12) — casos
+  reales del corpus del escáner: contexto oculto estilo GitLab, gusano SessionStart en
+  settings de agente, exfiltración push-to-URL (gitcopies) y correo con instrucciones
+  ocultas.

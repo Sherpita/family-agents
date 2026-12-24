@@ -1,4 +1,74 @@
 # CHANGELOG del kit interop (canon)
+
+## [canon-v0.21.0] — 2026-12-24 — defensas anti prompt-injection (P1+P2+P3, cont. 41)
+
+Petición del usuario (2026-12-24, vídeo midudev «El peligro real del Prompt Injection en
+Agentes de IA»): proteger FAMILY de las vulnerabilidades de inyección/agent-hijacking del
+vídeo, evaluando si security-audit podía implementar protecciones. Plan aprobado por el
+usuario (P1+P2+P3; P4 §25 diferida como idea registrada). Primero local, después GitHub
+(§23.1/§23.2: canon solo-local; publish publica al espejo público).
+
+### P1 — `interop/injection_scan.py` (nuevo): escáner determinista de prompt-injection
+- Corpus EN/ES de instrucciones dirigidas al agente (imperativos tipo instrucción-previa,
+  phishing de pago, targeting de agente), caracteres invisibles (zero-width/bidi/formatos;
+  BOM inicial y ZWJ excluidos), blobs base64 que decodifican a corpus, comentarios HTML
+  ocultos, CSS oculto (display:none/visibility:hidden/opacity:0/font-size:0 → WARN solo si
+  co-ocurre corpus; ERROR si no), y exfiltración push/send/copy <repo-ish> a URL fuera de
+  la allowlist de egress (`remotes_guard.ALLOWLIST` como fuente única).
+- Corpus de tests = casos REALES del vídeo (contexto oculto estilo GitLab, exfil
+  push-to-URL, email con forward, base64, zero-width) + anti-falsos-positivos.
+- Cableado: `publish_audit.findings_for_text` lo delega (gate de export 0E: inyección en
+  contenido exportado = ERROR; anti-propagación del vector saliente family-agents);
+  `UPSTREAM.md` lo referencia como pre-gate de absorción (DATA_RULE pasa de prosa a
+  herramienta).
+- `INJECTION_ALLOW` (patrón BINARY_ALLOW, habilitación NO silenciosa): solo
+  `interop/injection_scan.py` (corpus del detector, self-match estructural) y
+  `tests/test_injection_scan.py` (corpus de regresión). Calibración: canon completo
+  (213 ficheros) → 0 ERROR, 0 WARN; transcript real en cuarentena → 3 ERROR + 2 WARN.
+
+### P2 — `interop/remotes_guard.py` (nuevo): egress gate (allowlist de remotes)
+- El ataque más peligroso para FAMILY es SALIENTE (gitcopies del vídeo): una instrucción
+  inyectada que convenza a un agente de `git remote add` ajeno + push exfiltra el canon.
+- `check <url>` normaliza (https/scp/ssh/user@) y compara contra `ALLOWLIST` (fuente única
+  de verdad: github.com/sherpita/family-agents); `canon <dir>` verifica que el canon no
+  tenga remotes git (S23, canon solo-local). Códigos: 0 ok · 1 bloqueado · 2 uso.
+- Cableado: `publish.py` — `cmd_publish`/`cmd_status`/`cmd_restore` rechazan remotes fuera
+  de allowlist ANTES de gates/export (rc 2); gate `remotes-guard` añadido a `gates()`
+  (guard_canon). `FAMILY_REMOTE` ⊂ ALLOWLIST verificado por test (sincronía automática
+  entre gate y orquestador).
+
+### P3 — security-audit 0.4.3 → 0.5.0
+- Nueva clase de caza Fase 2: inyección de prompt indirecta / agent hijacking.
+- Checklist rápido: contenido consumido por el agente con instrucciones dirigidas
+  (visible/oculta/codificada) → correr `interop/injection_scan.py`.
+- Integración: referencia al escáner del canon como corredera del cazador; referencia
+  externa al vídeo midudev como origen del corpus. family.json version sincronizado
+  (test de consistencia family↔frontmatter).
+
+### Tests
+- Nuevos: `tests/test_injection_scan.py` (14), `tests/test_remotes_guard.py` (9);
+  ampliados `test_publish_audit.py` (+3 cableado 0E) y `test_publish_orchestrator.py`
+  (+2 egress guard). Suite completo: 127 passed.
+- Fix menor: el bloque P1 en `publish_audit.py` referenciaba `sys` antes de importarse
+  (NameError en carga) → bloque autocontenido con su propio import.
+- `skill_audit.py`: `kit_files` += `injection_scan.py` + `remotes_guard.py` (los
+  ficheros del kit se resuelven en interop/, no se exigen dentro de cada skill; corrige
+  el hallazgo FQ-0001 que generaba la referencia de SKILL.md al escáner).
+
+### Decisiones
+- Severidad en dos contextos: el scanner marca nivel por categoría; el gate de export usa
+  el mismo ERROR/WARN que 0E (ERROR al publicar = audiencia pública = propagación).
+- Falsos positivos del corpus exfil: destino ∈ allowlist ⇒ no es hallazgo (el push
+  legítimo a family-agents debe pasar); destino host-only no iguala entradas host/path
+  (fail-closed).
+- P4 (CONTRACT §25 DATA_RULE canónica para toda superficie de ingesta) DIFERIDA: sin
+  consumidor nuevo; P1+P3 cubren enforcement y gobernanza; menor complejidad de estado.
+  Registrada como idea en STATUS_REPORT.
+- Rechazadas con razón (registradas): sandbox Docker para toda ingesta (el gate
+  determinista da el 80% sin infra), desactivar hooks wholesale (perderíamos
+  ensure.py --apply-hooks legítimo), automatización CI/cron (gates offline-deterministas,
+  precedente cont. 40).
+
 ## canon-v0.20.0 — 2026-12-24 (cont. 40) — kit additivo: vigilancia upstream (CONTRACT sin bump)
 - Sistema de vigilancia upstream generalizado (pedido usuario: google/mantis +
   cloudflare/security-audit-skill como fuentes de security-audit): registro

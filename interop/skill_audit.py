@@ -169,7 +169,8 @@ def main():
         SKIP_ARTIFACTS = {"mejoras.txt", "plan_qa.md", "structure.json",
                           "requirements.txt", "package.json"}
         kit_files = {"CONTRACT.md", "verify.py", "install.py", "ensure.py", "contract.py",
-                     "schema.universal-state.v2.2.json"}  # ficheros del kit interop, no de la skill
+                     "schema.universal-state.v2.2.json", "injection_scan.py",
+                     "remotes_guard.py"}  # cont. 41: ficheros del kit, resueltos en interop/  # ficheros del kit interop, no de la skill
         for d in sorted(declared):
             base_name = d.rsplit("/", 1)[-1]
             if d in SKIP_REQUIRED or base_name in SKIP_REQUIRED or base_name in SKIP_ARTIFACTS:

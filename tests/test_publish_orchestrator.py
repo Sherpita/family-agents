@@ -115,3 +115,32 @@ def test_gates_tree_clean_blocks():
         assert ok is False
     finally:
         shutil.rmtree(repo, ignore_errors=True)
+
+
+# ---- cont. 41 (P2): egress guard en publish.py ----
+
+def _ns(**kw):
+    import argparse
+    base = dict(canon=ROOT, remote="", tag=None,
+                target=tempfile.mkdtemp(), apply=False)
+    base.update(kw)
+    return argparse.Namespace(**base)
+
+
+def test_egress_guard_blocks_before_gates():
+    import contextlib
+    import io as _io
+    for fn in (pub.cmd_publish, pub.cmd_status, pub.cmd_restore):
+        buf = _io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = fn(_ns(remote="https://gitcopies.com/x.git"))
+        assert rc == 2, fn.__name__
+        assert "BLOQUEADO" in buf.getvalue(), (fn.__name__, buf.getvalue())
+
+
+def test_publish_py_uses_remotes_guard():
+    src = open(os.path.join(ROOT, "interop", "publish.py"),
+               encoding="utf-8").read()
+    assert "rg.check(args.remote)" in src
+    assert "rg.guard_canon(canon)" in src
+    assert "import remotes_guard as rg" in src

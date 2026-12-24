@@ -20,6 +20,7 @@ Modos:
 Códigos de salida: 0 = publicable · 1 = ERRORs detectados · 2 = error de uso.
 Los patrones de usuario se derivan en runtime (HOME/USERNAME); la herramienta
 no contiene literales del usuario.
+Desde cont. 41 (P1): findings_for_text delega además en interop/injection_scan.py — gate determinista de prompt-injection (corpus EN/ES de instrucciones dirigidas al agente, caracteres invisibles, base64 oculto, comentarios/CSS escondidos y exfiltración contra la allowlist de egress de remotes_guard).
 """
 from __future__ import annotations
 
@@ -30,6 +31,16 @@ import os
 import re
 import shutil
 import subprocess
+
+# cont. 41 (P1): escáner determinista de prompt-injection (gate de export 0E).
+import sys  # noqa: E402 - bloque autocontenido tras los imports existentes
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+try:
+    import injection_scan as _injection_scan
+except Exception:  # degradación: el audit no bloquea si el escáner no carga
+    _injection_scan = None
 import sys
 
 
@@ -189,6 +200,13 @@ def findings_for_text(rel: str, text: str):
         m = re.search(rf"(?i)\b(?:{_USER_ALT})\b", text)
         if m:
             out.append(("ERROR", "username", f"Nombre de usuario {m.group(0)!r} en {rel}"))
+
+    if _injection_scan is not None:
+        try:
+            out.extend(_injection_scan.scan_text(rel, text))
+        except Exception as exc:  # degradación visible, no bloqueante
+            out.append(("WARN", "injection-scan",
+                        f"escáner no disponible para {rel}: {exc}"))
 
     return out
 

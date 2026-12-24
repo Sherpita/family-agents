@@ -31,6 +31,7 @@ _INTEROP = os.path.join(ROOT, "interop")
 if _INTEROP not in sys.path:
     sys.path.insert(0, _INTEROP)
 import publish_audit as pa  # noqa: E402
+import remotes_guard as rg  # noqa: E402
 
 FAMILY_REMOTE = "https://github.com/Sherpita/family-agents.git"
 NOREPLY_NAME = "Sherpita"
@@ -107,6 +108,9 @@ def gates(canon):
     good = "ERROR" not in out
     lines.append(("hygiene", good, "sin ERROR" if good else "ERROR detectado"))
     ok = ok and good
+    ok_r, det_r = rg.guard_canon(canon)
+    lines.append(("remotes-guard", ok_r, det_r))
+    ok = ok and ok_r
     return ok, lines
 
 
@@ -149,6 +153,10 @@ def clone_or_init(remote, dest):
 
 def cmd_publish(args):
     canon = os.path.abspath(args.canon)
+    ok_r, why_r = rg.check(args.remote)
+    if not ok_r:
+        print("publish: egress BLOQUEADO — %s" % why_r)
+        return 2
     ok, lines = gates(canon)
     for name, good, detail in lines:
         print("gate %-12s %s  %s" % (name, "OK  " if good else "FAIL", detail))
@@ -203,6 +211,10 @@ def cmd_publish(args):
 
 def cmd_status(args):
     canon = os.path.abspath(args.canon)
+    ok_r, why_r = rg.check(args.remote)
+    if not ok_r:
+        print("status: egress BLOQUEADO — %s" % why_r)
+        return 2
     work = tempfile.mkdtemp(prefix="pubst_")
     try:
         exp = os.path.join(work, "export")
@@ -232,6 +244,10 @@ def cmd_status(args):
 
 
 def cmd_restore(args):
+    ok_r, why_r = rg.check(args.remote)
+    if not ok_r:
+        print("restore: egress BLOQUEADO — %s" % why_r)
+        return 2
     work = tempfile.mkdtemp(prefix="pubre_")
     try:
         clone = os.path.join(work, "clone")
