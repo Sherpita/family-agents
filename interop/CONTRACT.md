@@ -1,4 +1,4 @@
-# Shared Interop Contract (CANONICAL) — v2.10.0
+# Shared Interop Contract (CANONICAL) — v2.11.0
 
 Canonical: `~/.agents/interop\CONTRACT.md`
 This file is the ONLY source of truth for agent-skill interoperability across all projects.
@@ -399,17 +399,38 @@ consumidores, presentes y futuros). Flujo automático al cerrar un ciclo de impl
    actúa como copia de seguridad PÚBLICA del estado local; sin historial, noreply,
    snapshot commit único). El usuario NO necesita dar GO por publicación: la
    aprobación es standing y revocable con un mensaje.
-4. **Hardening binarios (v2.10.0)**: `export` descarta ficheros binarios por
-   extensión (`BINARY_EXTS`: imágenes, audio/vídeo, fuentes, empaquetados,
-   binarios, pickles…) sin lista blanca — un binario novel no publicado requiere
-   revisión explícita del usuario antes de habilitarlo.
+4. **Hardening binarios (v2.10.0, whitelist v2.11.0)**: `export` descarta
+   ficheros binarios por extensión (`BINARY_EXTS`: imágenes, audio/vídeo,
+   fuentes, empaquetados, binarios, pickles…). Habilitación explícita:
+   `BINARY_ALLOW` (publish_audit) — lista blanca de rutas concretas; cada
+   entrada exige registro en CHANGELOG (habilitación NO silenciosa, con
+   revisión del usuario como origen).
 5. B7 sigue activo: toda decisión que entre en conflicto con B2/B6 o la regla
    INVIOLABLE (cero filtración de datos personales) se advierte ANTES de ejecutarse.
 6. Edición online no existe: el remote es espejo publicado del canon local, nunca
    la fuente de edición; retirar contenido del remote exige decisión explícita.
+7. **Orquestador `interop/publish.py` (v2.11.0)** — la cadena anterior en un solo
+   comando, idempotente, con corte automático ante gate rojo (rc 2, no publica):
+   - `publish` : gates (tree-clean/pytest/skill_audit/hygiene) → export → audit
+     0E → clone remoto + espejo de ficheros → commit snapshot noreply → tag
+     (`--tag` o bump patch automático del último `canon-v*`) → push → verificación
+     `ls-remote` (main y tag == HEAD).
+   - `status`  : mide el desfase fichero a fichero entre el export local y la
+     punta remota. Sin publicar; responde "¿estamos al día?" en un comando.
+   - `restore` : recuperación ante desastre — clona el remoto → audit 0E duro →
+     despliega el snapshot saneado al destino con `--apply` (por defecto dry-run;
+     P3: apply solo con aprobación explícita). El remoto nunca es fuente de
+     edición; restaurar no es editar.
+   Invariantes intactos: nunca se pushea historial local (B5/B6), nunca el árbol
+   local en bruto (solo export saneado), audit 0E, noreply, sin force-push (B7).
 
 ## 24. Changelog
 
+- **v2.11.0 (2026-12-24)**: §23.2.7 orquestador `interop/publish.py`
+  (publicación en verde en un comando: publish/status/restore; gate rojo ⇒ abort).
+  `BINARY_ALLOW`: lista blanca explícita de binarios publicables (§23.2.4, cada
+  entrada con registro CHANGELOG); el audit respeta la whitelist en las reglas
+  media/binary. Tests `test_publish_orchestrator.py` (4).
 - **v2.10.0 (2026-12-24)**: §23.2 publicación en verde = default para todos los
   proyectos (standing approval del usuario) + hardening binarios en `export`
   (`BINARY_EXTS`, test `test_binary_export_blocked`).

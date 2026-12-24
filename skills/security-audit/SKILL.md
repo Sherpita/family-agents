@@ -298,10 +298,10 @@ merges; solo en entorno aislado.
 - Despliegue a proyectos: `python ensure.py <ruta-proyecto>` sincroniza la sombra del canon;
   los punteros rastrean drift por SHA256 (CONTRACT §15) y versionado (§18).
 
-## Interoperabilidad (CONTRACT v2.10.0)
+## Interoperabilidad (CONTRACT v2.11.0)
 
 - El canónico es `~/.agents/interop/CONTRACT.md` (SHA256
-  `364c374a93b9def10fa71e6ad721237e0c868fa0a89d38a584cf966c8bdc93ab`, v2.10.0).
+  `5e3f456764faf064007a7c0e4102671075724b0e740c0e80419afe2629e955d9`, v2.11.0).
 - Enrutado (§19): esta skill es el dueño único del dominio de seguridad de apps y
   despliegues; triggers, handoffs de findings (evento `to: qa`) y anti-duplicación
   están en CONTRACT §19. Tras cualquier bump del contrato: python interop/hooks.py

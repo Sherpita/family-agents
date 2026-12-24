@@ -19,7 +19,7 @@ description: >-
 
 ## Shared interop contract (canónico)
 
-El canónico es `~/.agents/interop\CONTRACT.md` (SHA256 `364c374a93b9def10fa71e6ad721237e0c868fa0a89d38a584cf966c8bdc93ab`, v2.10.0). Las copias locales (`docs/interop/shared_contract.md` v1) son FROZEN LEGACY (§9): solo historial; el canónico manda.
+El canónico es `~/.agents/interop\CONTRACT.md` (SHA256 `5e3f456764faf064007a7c0e4102671075724b0e740c0e80419afe2629e955d9`, v2.11.0). Las copias locales (`docs/interop/shared_contract.md` v1) son FROZEN LEGACY (§9): solo historial; el canónico manda.
 
 - **Estado**: `<proyecto>/skill_state/interop_state.json` (schema `universal-state/2.2`, CONTRACT §1-§2), leído/escrito atómicamente por cualquier skill; propiedad de zona `qa.*` (CONTRACT schema).
 - **Handoffs**: evento JSONL append-only en `skill_state/events/` (CONTRACT §1/§3); líneas de auditoría por skill en `skill_state/audits/` (CONTRACT §1). Handoff `qa→mipa→uiux` y rework `qa→mipa→uiux` (CONTRACT §5), cache-first (§5).
@@ -331,11 +331,11 @@ Gate transversal: `verify_contract.py --project <ruta>` valida cada finding
 (id único `FQ-####`, severidad 0-3, repro no vacío, `input_hash` sha256).
 
 ## Interoperabilidad (canónico)
-- Contrato canónico: `~/.agents/interop\CONTRACT.md` (v2.10.0)
+- Contrato canónico: `~/.agents/interop\CONTRACT.md` (v2.11.0)
 - Punto único de entrada (§12.1): `python ~/.agents/interop\ensure.py <ruta>` (verify → repara → AGENTS → re-verify).
 - Diagnóstico manual (solo troubleshooting): `install.py --project <ruta>` / `verify.py --project <ruta>`.
 - Instalar en cualquier proyecto: `python ~/.agents/interop\install.py --project <ruta>`
 - Verificar: `python ~/.agents/interop\verify.py --project <ruta>`
 - Despliegue automático (recomendado antes de cualquier trabajo de orquestación): `python ~/.agents/interop\ensure.py <ruta>` (CONTRACT v2.4 §12).
-- SHA256 CONTRACT.md: `364c374a93b9def10fa71e6ad721237e0c868fa0a89d38a584cf966c8bdc93ab`
+- SHA256 CONTRACT.md: `5e3f456764faf064007a7c0e4102671075724b0e740c0e80419afe2629e955d9`
 - Copias locales (`shared_contract.md` v1, `docs/interop/`) son LEGACY congelado; el canónico manda.

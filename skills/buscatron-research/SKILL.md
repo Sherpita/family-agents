@@ -105,11 +105,11 @@ clases de caza de security-audit tracen cada CVE usado. security-audit es el due
 del dominio de seguridad de apps: buscatron no audita ni triajea, solo aporta fuentes.
 
 ## Interoperabilidad (canónico)
-- Contrato canónico: `~/.agents/interop\CONTRACT.md` (v2.10.0)
+- Contrato canónico: `~/.agents/interop\CONTRACT.md` (v2.11.0)
 - Punto único de entrada (§12.1): `python ~/.agents/interop\ensure.py <ruta>` (verify → repara → AGENTS → re-verify).
 - Diagnóstico manual (solo troubleshooting): `install.py --project <ruta>` / `verify.py --project <ruta>`.
 - Instalar en cualquier proyecto: `python ~/.agents/interop\install.py --project <ruta>`
 - Verificar: `python ~/.agents/interop\verify.py --project <ruta>`
 - Despliegue automático (recomendado antes de cualquier trabajo de orquestación): `python ~/.agents/interop\ensure.py <ruta>` (CONTRACT v2.4 §12).
-- SHA256 CONTRACT.md: `364c374a93b9def10fa71e6ad721237e0c868fa0a89d38a584cf966c8bdc93ab`
+- SHA256 CONTRACT.md: `5e3f456764faf064007a7c0e4102671075724b0e740c0e80419afe2629e955d9`
 - Copias locales (`shared_contract.md` v1, docs/interop/) son LEGACY congelado; el canónico manda.

@@ -33,3 +33,4 @@ studio_exec_*
 audits/
 audit*.json
 .muxeator/
+family_snap*/ 

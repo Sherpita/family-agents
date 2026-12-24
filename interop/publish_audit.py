@@ -215,7 +215,7 @@ def audit_dir(root: str):
             base = low.rsplit("/", 1)[-1]
             ext = os.path.splitext(low)[1]
             scanned += 1
-            if ext in MEDIA_EXT:
+            if ext in MEDIA_EXT and low not in BINARY_ALLOW:
                 errors.append((rel, "media", f"Imagen/medio no destinado a publicación: {base}"))
                 continue
             if any(fnmatch.fnmatch(base, p) for p in SCRATCH_BASENAMES):
@@ -233,7 +233,8 @@ def audit_dir(root: str):
                 with open(p, "rb") as fh:
                     text = fh.read().decode("utf-8")
             except UnicodeDecodeError:
-                errors.append((rel, "binary", f"Fichero binario/no-UTF-8 en publicación: {base}"))
+                if low not in BINARY_ALLOW:
+                    errors.append((rel, "binary", f"Fichero binario/no-UTF-8 en publicación: {base}"))
                 continue
             except OSError as exc:
                 warns.append((rel, "unreadable", str(exc)))
@@ -308,11 +309,18 @@ BINARY_EXTS = {
 }
 
 
+# Lista blanca explicita (S23.2.4): rutas permitidas a pesar de su extension.
+# Cada entrada requiere registro en CHANGELOG (habilitacion NO silenciosa).
+BINARY_ALLOW = set()
+
+
 def _is_binary(rel_path: str) -> bool:
     """True si el fichero es binario por extension (hardening S23.1:
     ningun binario pasa al snapshot publico sin lista blanca explicita)."""
     base = rel_path.lower().rsplit("/", 1)[-1]
     ext = base.rsplit(".", 1)[-1] if "." in base else ""
+    if rel_path.lower() in BINARY_ALLOW:
+        return False
     return ext in BINARY_EXTS
 
 
@@ -354,6 +362,12 @@ def export(canon: str, dest: str, force: bool = False) -> int:
             with open(src, "rb") as fh:
                 text = fh.read().decode("utf-8")
         except (UnicodeDecodeError, OSError):
+            if rel.lower() in BINARY_ALLOW:
+                # binario de lista blanca explicita (S23.2.4): copia cruda
+                os.makedirs(os.path.dirname(dst) or dest, exist_ok=True)
+                shutil.copy2(src, dst)
+                copied += 1
+                continue
             skipped += 1  # binario: no publicable
             continue
         os.makedirs(os.path.dirname(dst) or dest, exist_ok=True)
