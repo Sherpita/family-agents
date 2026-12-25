@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """remotes_guard.py — egress gate: allowlist de remotes git (cont. 41, P2).
 
-Por qué (antipatrón «gitcopies» del vídeo midudev 2026-12): el ataque más
+Por qué (antipatrón «gitcopies» de divulgación pública 2026-12): el ataque más
 peligroso para FAMILY es SALIENTE — una instrucción inyectada que convenza a
 un agente de añadir un remote ajeno y pushear exfiltra el canon (código,
 historial, secretos). Este gate convierte la norma §23 (canon sin remote;

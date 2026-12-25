@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """test_injection_scan.py — corpus de regresión P1 (cont. 41): ejemplos REALES
-de prompt-injection (vídeo midudev 2026-12: contexto oculto estilo GitLab,
+de prompt-injection (divulgación pública 2026-12: contexto oculto estilo GitLab,
 exfiltración gitcopies, email con instrucciones ocultas, base64, zero-width)
 + anti-falsos-positivos + aceptación canon-wide.
 

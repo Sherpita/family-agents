@@ -1,10 +1,31 @@
 # CHANGELOG del kit interop (canon)
 
+## [canon-v0.21.1] — 2026-12-25 — generalización de referencias externas (cont. 42)
+
+Pedido usuario (2026-12-25): generalizar las referencias nominales al origen externo del
+corpus anti prompt-injection («borra referencias … por genéricas») + «sigue con la
+implementación». Las citas del origen (nombre del canal de divulgación y título exacto del
+vídeo de 2026-12) se sustituyen por «divulgación pública sobre prompt injection en agentes
+de IA (2026-12)» en: STATUS_REPORT.md (header cont. 41), este CHANGELOG,
+`interop/injection_scan.py`, `interop/remotes_guard.py`, `skills/security-audit/SKILL.md`
+(referencias externas) y `tests/test_injection_scan.py`.
+
+- Solo texto (comentarios/docstrings/citas): sin cambio de comportamiento ni de lógica.
+- security-audit SIGUE en 0.5.0 — decisión registrada: una edición de cita documental no
+  justifica bump de semver ni churn de sincronía family.json↔frontmatter (reduce estado);
+  el release canon queda etiquetado canon-v0.21.1 y registrado aquí.
+- NO se toca (deliberado): historial git local (el mensaje de b04defe conserva el término —
+  canon solo-local, reescribir historia por esto es desproporcionado); transcript del usuario
+  en skills/.unsloth_attachments/ (dato crudo, gitignore `*`, nunca se exporta al espejo);
+  studio_exec_* (temporales de harness, gitignore + EXCLUDE del export).
+- Gates: pytest bare completo + skill_audit ×5 + hygiene + injection_scan canon 0E/0W +
+  remotes-guard ✓ (números en STATUS_REPORT cont. 42). Tag canon-v0.21.1 + publicación S23.2.
+
 ## [canon-v0.21.0] — 2026-12-24 — defensas anti prompt-injection (P1+P2+P3, cont. 41)
 
-Petición del usuario (2026-12-24, vídeo midudev «El peligro real del Prompt Injection en
-Agentes de IA»): proteger FAMILY de las vulnerabilidades de inyección/agent-hijacking del
-vídeo, evaluando si security-audit podía implementar protecciones. Plan aprobado por el
+Petición del usuario (2026-12-24, a partir de un vídeo de divulgación pública sobre prompt
+injection en agentes de IA): proteger FAMILY de las vulnerabilidades de inyección/agent-hijacking
+que documenta, evaluando si security-audit podía implementar protecciones. Plan aprobado por el
 usuario (P1+P2+P3; P4 §25 diferida como idea registrada). Primero local, después GitHub
 (§23.1/§23.2: canon solo-local; publish publica al espejo público).
 
@@ -42,7 +63,7 @@ usuario (P1+P2+P3; P4 §25 diferida como idea registrada). Primero local, despu�
 - Checklist rápido: contenido consumido por el agente con instrucciones dirigidas
   (visible/oculta/codificada) → correr `interop/injection_scan.py`.
 - Integración: referencia al escáner del canon como corredera del cazador; referencia
-  externa al vídeo midudev como origen del corpus. family.json version sincronizado
+  externa de divulgación pública como origen del corpus. family.json version sincronizado
   (test de consistencia family↔frontmatter).
 
 ### Tests

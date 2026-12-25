@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """injection_scan.py — escáner determinista de prompt-injection (cont. 41, P1).
 
-Por qué (CONTRACT §22/§23; antipatrones del vídeo midudev 2026-12): el texto
+Por qué (CONTRACT §22/§23; antipatrones públicos de prompt injection 2026-12): el texto
 que consumen los agentes (web, issues, correos, datasets, absorción upstream)
 puede llevar instrucciones dirigidas al agente — texto oculto, caracteres
 invisibles (zero-width), payloads base64, imperativos tipo instrucción-previa

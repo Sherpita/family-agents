@@ -337,7 +337,7 @@ su registro.
 - github.com/google/mantis — harness modular (19 skills + referencia ADK + GitHub Action):
   knowledge.db, SARIF 2.1.0, --depth/--objective, rúbrica calibrada anti-inflación de
   severidad, MCP mantis_check_change.
-- El peligro real del Prompt Injection en Agentes de IA (midudev, 2026-12) — casos
-  reales del corpus del escáner: contexto oculto estilo GitLab, gusano SessionStart en
-  settings de agente, exfiltración push-to-URL (gitcopies) y correo con instrucciones
-  ocultas.
+- Divulgación pública sobre el peligro real del prompt injection en agentes de IA
+  (2026-12) — casos reales del corpus del escáner: contexto oculto estilo GitLab, gusano
+  SessionStart en settings de agente, exfiltración push-to-URL (gitcopies) y correo con
+  instrucciones ocultas.
